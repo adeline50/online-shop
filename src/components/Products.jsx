@@ -7,11 +7,20 @@ import shoes from "../assets/shoes.png";
 
 export default function Products({ addToCart, theme }) {
   const products = [
-    { id: 1, name: "Smartphone", price: 500, image: phone, rating: 4.5, reviews: 120, isNew: true, discount: 10 },
-    { id: 2, name: "Laptop", price: 1200, image: laptop, rating: 4.8, reviews: 80, isNew: false, discount: 15 },
-    { id: 3, name: "Smart Watch", price: 200, image: smartwatch, rating: 4.2, reviews: 60, isNew: true, discount: 0 },
-    { id: 4, name: "Jacket", price: 200, image: jacket, rating: 4.1, reviews: 50, isNew: false, discount: 20 },
-    { id: 5, name: "Shoes", price: 200, image: shoes, rating: 4.3, reviews: 40, isNew: false, discount: 5 },
+    { id: 1, name: "Smartphone X", price: 500, image: phone, rating: 4.5, reviews: 120, isNew: true, discount: 10 },
+    { id: 6, name: "Smartphone Pro", price: 500, image: phone, rating: 4.5, reviews: 120, isNew: true, discount: 10 },
+
+    { id: 2, name: "Laptop Z", price: 1200, image: laptop, rating: 4.8, reviews: 80, isNew: false, discount: 15 },
+    { id: 7, name: "Laptop Ultra", price: 1200, image: laptop, rating: 4.8, reviews: 80, isNew: false, discount: 15 },
+
+    { id: 3, name: "Smart Watch Alpha", price: 200, image: smartwatch, rating: 4.2, reviews: 60, isNew: true, discount: 0 },
+    { id: 8, name: "Smart Watch Beta", price: 200, image: smartwatch, rating: 4.2, reviews: 60, isNew: true, discount: 0 },
+
+    { id: 4, name: "Jacket Classic", price: 200, image: jacket, rating: 4.1, reviews: 50, isNew: false, discount: 20 },
+    { id: 9, name: "Jacket Modern", price: 200, image: jacket, rating: 4.1, reviews: 50, isNew: false, discount: 20 },
+
+    { id: 5, name: "Shoes Runner", price: 200, image: shoes, rating: 4.3, reviews: 40, isNew: false, discount: 5 },
+    { id: 10, name: "Shoes Trainer", price: 200, image: shoes, rating: 4.3, reviews: 40, isNew: false, discount: 5 },
   ];
 
   const productCardStyle = {
@@ -30,6 +39,7 @@ export default function Products({ addToCart, theme }) {
     boxShadow: theme === "dark" ? "0 4px 15px rgba(0,0,0,0.6)" : "0 4px 12px rgba(0,0,0,0.1)",
     transition: "transform 0.3s, box-shadow 0.3s",
     cursor: "pointer",
+    position: "relative",
   };
 
   const handleMouseEnter = (e) => {
@@ -59,7 +69,7 @@ export default function Products({ addToCart, theme }) {
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            {/* Badge */}
+            {/* Badges */}
             {product.isNew && (
               <span
                 style={{
