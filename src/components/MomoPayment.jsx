@@ -48,7 +48,7 @@ const handleCancel = () => navigate("/buy");
           style={styles.input}
         />
 
-        <label style={styles.label}>Phone Number</label>
+        <label style={styles.label}>Phone Number:</label>
         <input
           type="text"
           name="phone"
@@ -59,7 +59,7 @@ const handleCancel = () => navigate("/buy");
           style={styles.input}
         />
 
-        <label style={styles.label}>Network</label>
+        <label style={styles.label}>Network:</label>
         <select
           name="network"
           required
@@ -100,6 +100,9 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
   },
+  label:{
+    color:"#3a19a8ff"
+  },
   form: {
     background: "white",
     padding: "30px",
@@ -124,6 +127,33 @@ const styles = {
     borderRadius: "8px",
     cursor: "pointer",
     fontSize: "16px",
-    width: "100%",
+    width: "80%",
+    btnGroup: {
+  display: "flex",
+  justifyContent: "space-between",
+  gap: "10px", // optional space between buttons
+  marginTop: "10px",
+},
+cancelBtn: {
+  background: "#dc3545",
+  color: "white",
+  border: "none",
+  padding: "10px 20px",
+  borderRadius: "8px",
+  cursor: "pointer",
+  fontSize: "16px",
+  flex: 1, // make both buttons equal width
+},
+button: {
+  background: "#007bff",
+  color: "white",
+  border: "none",
+  padding: "10px 20px",
+  borderRadius: "8px",
+  cursor: "pointer",
+  fontSize: "16px",
+  flex: 1, // make both buttons equal width
+},
+
   },
 };

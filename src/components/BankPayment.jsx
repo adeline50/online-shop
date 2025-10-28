@@ -82,7 +82,7 @@ const handleCancel = () => navigate("/buy");
 
 const styles = {
   container: {
-    background: "#f5f5f5",
+    background: "#bdb1b1ff",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",

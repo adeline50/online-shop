@@ -103,7 +103,7 @@ export default function CardPayment() {
 
 const styles = {
   container: {
-    background: "#f5f5f5",
+    background: "#766e6eff",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
