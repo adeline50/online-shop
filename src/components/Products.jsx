@@ -21,19 +21,34 @@ import p from "../assets/p.jpg";
 export default function Products({ addToCart, theme }) {
   const navigate = useNavigate();
 
-  const images = [a, b, d, e, f, g, h, i, j, k, l, m, n, o, p];
+  // ✅ Realistic fashion-related product names
+  const productsData = [
+    { image: a, name: "Classic Leather Jacket" },
+    { image: b, name: "Elegant Handbag" },
+    { image: d, name: "Casual Denim Jeans" },
+    { image: e, name: "Sport Sneakers" },
+    { image: f, name: "Hooded Sweatshirt" },
+    { image: g, name: "Stylish High Heels" },
+    { image: h, name: "Leather Crossbody Bag" },
+    { image: i, name: "Cotton T-Shirt" },
+    { image: j, name: "Summer Dress" },
+    { image: k, name: "Formal Leather Shoes" },
+    { image: l, name: "Casual Hoodie" },
+    { image: m, name: "Trendy Backpack" },
+    { image: n, name: "Slim Fit Trousers" },
+    { image: o, name: "Denim Jacket" },
+    { image: p, name: "Ankle Boots" },
+  ];
 
-  const products = images.map((img, index) => ({
+  // Build full product objects
+  const products = productsData.map((item, index) => ({
     id: index + 1,
-    name: `Product ${String.fromCharCode(65 + index)}`,
+    ...item,
     price: Math.floor(Math.random() * 1000) + 100,
-    image: img,
-    rating: (Math.random() * 2 + 3).toFixed(1),
-    reviews: Math.floor(Math.random() * 200),
     isNew: Math.random() > 0.5,
     discount: [0, 5, 10, 15, 20][Math.floor(Math.random() * 5)],
     description:
-      "This is a high-quality product with excellent performance, durability, and style. Perfect for your daily needs.",
+      "This stylish and comfortable item is made from high-quality materials, designed to fit perfectly into your wardrobe.",
   }));
 
   const productCardStyle = {
@@ -50,7 +65,9 @@ export default function Products({ addToCart, theme }) {
     gap: "8px",
     textAlign: "center",
     boxShadow:
-      theme === "dark" ? "0 4px 15px rgba(0,0,0,0.6)" : "0 4px 12px rgba(0,0,0,0.1)",
+      theme === "dark"
+        ? "0 4px 15px rgba(0,0,0,0.6)"
+        : "0 4px 12px rgba(0,0,0,0.1)",
     transition: "transform 0.3s, box-shadow 0.3s",
     cursor: "pointer",
     position: "relative",
@@ -69,7 +86,6 @@ export default function Products({ addToCart, theme }) {
         : "0 4px 12px rgba(0,0,0,0.1)";
   };
 
-  // ✅ Double-click handler
   const handleDoubleClick = (product) => {
     navigate(`/products/${product.id}`, { state: { product } });
   };
@@ -90,7 +106,7 @@ export default function Products({ addToCart, theme }) {
             style={productCardStyle}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            onDoubleClick={() => handleDoubleClick(product)} // ✅ Navigation on double click
+            onDoubleClick={() => handleDoubleClick(product)}
           >
             {product.isNew && (
               <span
@@ -135,20 +151,8 @@ export default function Products({ addToCart, theme }) {
                 objectFit: "cover",
               }}
             />
-            <h3 style={{ fontWeight: "bold", margin: "5px 0" }}>{product.name}</h3>
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "4px",
-                fontSize: "14px",
-              }}
-            >
-              <span style={{ color: "#FFD700" }}>★</span>
-              <span>{product.rating}</span>
-              <span style={{ color: "#888" }}>({product.reviews})</span>
-            </div>
+            <h3 style={{ fontWeight: "bold", margin: "5px 0" }}>{product.name}</h3>
 
             <div
               style={{
