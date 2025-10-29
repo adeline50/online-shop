@@ -10,8 +10,9 @@ import CardPayment from "./components/CardPayment";
 import PayPalPayment from "./components/PayPalPayment";
 import MomoPayment from "./components/MomoPayment";
 import BankPayment from "./components/BankPayment";
+import ProductDetail from "./components/ProductDetail"; // ✅ New component
 
-import logoImg from "./assets/logo.png"; // ✅ Import logo
+import logoImg from "./assets/logo.png";
 
 export default function App() {
   const [cartItems, setCartItems] = useState([]);
@@ -22,6 +23,11 @@ export default function App() {
   const removeFromCart = (id) => setCartItems(cartItems.filter((item) => item.id !== id));
   const handleBuyNow = () => navigate("/buy");
   const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+
+  // ✅ Handle double-click navigation
+  const handleViewProduct = (product) => {
+    navigate(`/products/${product.id}`, { state: { product } });
+  };
 
   const appStyles = {
     display: "flex",
@@ -53,7 +59,6 @@ export default function App() {
     <div style={appStyles}>
       {/* Header / Nav */}
       <nav style={navStyles}>
-        {/* Logo */}
         <img
           src={logoImg}
           alt="Logo"
@@ -67,17 +72,10 @@ export default function App() {
           }}
         />
 
-        {/* Navigation Links */}
         <div style={{ display: "flex", alignItems: "center" }}>
-          <Link to="/" style={linkStyles}>
-            Dashboard
-          </Link>
-          <Link to="/products" style={linkStyles}>
-            Products
-          </Link>
-          <Link to="/cart" style={linkStyles}>
-            Cart ({cartItems.length})
-          </Link>
+          <Link to="/" style={linkStyles}>Dashboard</Link>
+          <Link to="/products" style={linkStyles}>Products</Link>
+          <Link to="/cart" style={linkStyles}>Cart ({cartItems.length})</Link>
 
           <button
             onClick={toggleTheme}
@@ -110,7 +108,14 @@ export default function App() {
               />
             }
           />
-          <Route path="/products" element={<Products addToCart={addToCart} theme={theme} />} />
+          <Route
+            path="/products"
+            element={<Products addToCart={addToCart} onView={handleViewProduct} theme={theme} />}
+          />
+          <Route
+            path="/products/:id"
+            element={<ProductDetail theme={theme} addToCart={addToCart} />}
+          />
           <Route
             path="/cart"
             element={<Cart items={cartItems} onRemove={removeFromCart} onBuyNow={handleBuyNow} theme={theme} />}

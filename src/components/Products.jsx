@@ -1,27 +1,40 @@
 import React from "react";
-import phone from "../assets/smartphone.jpg";
-import laptop from "../assets/laptop.jpg";
-import smartwatch from "../assets/smartwatch.jpg";
-import jacket from "../assets/jacket.jpg";
-import shoes from "../assets/shoes.png";
+import { useNavigate } from "react-router-dom";
+
+// Import your images
+import a from "../assets/a.jpg";
+import b from "../assets/b.jpg";
+import d from "../assets/d.jpg";
+import e from "../assets/e.jpg";
+import f from "../assets/f.jpg";
+import g from "../assets/g.jpg";
+import h from "../assets/h.jpg";
+import i from "../assets/i.jpg";
+import j from "../assets/j.jpg";
+import k from "../assets/k.jpg";
+import l from "../assets/l.jpg";
+import m from "../assets/m.jpg";
+import n from "../assets/n.jpg";
+import o from "../assets/o.jpg";
+import p from "../assets/p.jpg";
 
 export default function Products({ addToCart, theme }) {
-  const products = [
-    { id: 1, name: "Smartphone X", price: 500, image: phone, rating: 4.5, reviews: 120, isNew: true, discount: 10 },
-    { id: 6, name: "Smartphone Pro", price: 500, image: phone, rating: 4.5, reviews: 120, isNew: true, discount: 10 },
+  const navigate = useNavigate();
 
-    { id: 2, name: "Laptop Z", price: 1200, image: laptop, rating: 4.8, reviews: 80, isNew: false, discount: 15 },
-    { id: 7, name: "Laptop Ultra", price: 1200, image: laptop, rating: 4.8, reviews: 80, isNew: false, discount: 15 },
+  const images = [a, b, d, e, f, g, h, i, j, k, l, m, n, o, p];
 
-    { id: 3, name: "Smart Watch Alpha", price: 200, image: smartwatch, rating: 4.2, reviews: 60, isNew: true, discount: 0 },
-    { id: 8, name: "Smart Watch Beta", price: 200, image: smartwatch, rating: 4.2, reviews: 60, isNew: true, discount: 0 },
-
-    { id: 4, name: "Jacket Classic", price: 200, image: jacket, rating: 4.1, reviews: 50, isNew: false, discount: 20 },
-    { id: 9, name: "Jacket Modern", price: 200, image: jacket, rating: 4.1, reviews: 50, isNew: false, discount: 20 },
-
-    { id: 5, name: "Shoes Runner", price: 200, image: shoes, rating: 4.3, reviews: 40, isNew: false, discount: 5 },
-    { id: 10, name: "Shoes Trainer", price: 200, image: shoes, rating: 4.3, reviews: 40, isNew: false, discount: 5 },
-  ];
+  const products = images.map((img, index) => ({
+    id: index + 1,
+    name: `Product ${String.fromCharCode(65 + index)}`,
+    price: Math.floor(Math.random() * 1000) + 100,
+    image: img,
+    rating: (Math.random() * 2 + 3).toFixed(1),
+    reviews: Math.floor(Math.random() * 200),
+    isNew: Math.random() > 0.5,
+    discount: [0, 5, 10, 15, 20][Math.floor(Math.random() * 5)],
+    description:
+      "This is a high-quality product with excellent performance, durability, and style. Perfect for your daily needs.",
+  }));
 
   const productCardStyle = {
     background: theme === "dark" ? "#111" : "#fff",
@@ -36,7 +49,8 @@ export default function Products({ addToCart, theme }) {
     justifyContent: "center",
     gap: "8px",
     textAlign: "center",
-    boxShadow: theme === "dark" ? "0 4px 15px rgba(0,0,0,0.6)" : "0 4px 12px rgba(0,0,0,0.1)",
+    boxShadow:
+      theme === "dark" ? "0 4px 15px rgba(0,0,0,0.6)" : "0 4px 12px rgba(0,0,0,0.1)",
     transition: "transform 0.3s, box-shadow 0.3s",
     cursor: "pointer",
     position: "relative",
@@ -49,7 +63,15 @@ export default function Products({ addToCart, theme }) {
 
   const handleMouseLeave = (e) => {
     e.currentTarget.style.transform = "translateY(0)";
-    e.currentTarget.style.boxShadow = theme === "dark" ? "0 4px 15px rgba(0,0,0,0.6)" : "0 4px 12px rgba(0,0,0,0.1)";
+    e.currentTarget.style.boxShadow =
+      theme === "dark"
+        ? "0 4px 15px rgba(0,0,0,0.6)"
+        : "0 4px 12px rgba(0,0,0,0.1)";
+  };
+
+  // ✅ Double-click handler
+  const handleDoubleClick = (product) => {
+    navigate(`/products/${product.id}`, { state: { product } });
   };
 
   return (
@@ -68,8 +90,8 @@ export default function Products({ addToCart, theme }) {
             style={productCardStyle}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
+            onDoubleClick={() => handleDoubleClick(product)} // ✅ Navigation on double click
           >
-            {/* Badges */}
             {product.isNew && (
               <span
                 style={{
@@ -106,22 +128,44 @@ export default function Products({ addToCart, theme }) {
             <img
               src={product.image}
               alt={product.name}
-              style={{ width: "180px", height: "180px", borderRadius: "10px", objectFit: "cover" }}
+              style={{
+                width: "180px",
+                height: "180px",
+                borderRadius: "10px",
+                objectFit: "cover",
+              }}
             />
             <h3 style={{ fontWeight: "bold", margin: "5px 0" }}>{product.name}</h3>
 
-            {/* Rating */}
-            <div style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "14px" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "4px",
+                fontSize: "14px",
+              }}
+            >
               <span style={{ color: "#FFD700" }}>★</span>
               <span>{product.rating}</span>
               <span style={{ color: "#888" }}>({product.reviews})</span>
             </div>
 
-            {/* Pricing */}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center", marginTop: "5px" }}>
+            <div
+              style={{
+                display: "flex",
+                gap: "8px",
+                alignItems: "center",
+                marginTop: "5px",
+              }}
+            >
               <span style={{ fontWeight: "bold" }}>${product.price}</span>
               {product.discount > 0 && (
-                <span style={{ textDecoration: "line-through", color: "#888" }}>
+                <span
+                  style={{
+                    textDecoration: "line-through",
+                    color: "#888",
+                  }}
+                >
                   ${Math.round(product.price * (1 + product.discount / 100))}
                 </span>
               )}
